@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zap Fire - Plataforma de Comunicação</title>
+
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script type="module" src="./script.js"></script>
+</head>
+
+<body class="theme-fire">
+
+  <div id="auth-screen" class="auth-container">
+    <div class="auth-box">
+      <h2 id="auth-title"><i class="fa-solid fa-fire" style="color: var(--accent-color);"></i> Zap Fire</h2>
+
+      <div id="username-group" class="input-group hidden">
+        <i class="fa-solid fa-user"></i>
+        <input type="text" id="auth-username" placeholder="Seu nome completo">
+      </div>
+
+      <div class="input-group">
+        <i class="fa-solid fa-envelope"></i>
+        <input type="email" id="auth-email" placeholder="E-mail">
+      </div>
+
+      <div class="input-group">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" id="auth-password" placeholder="Senha">
+        <i class="fa-solid fa-eye" id="toggle-password"></i>
+      </div>
+
+      <div id="forgot-link-container">
+        <a href="#" id="btn-forgot-password">Esqueceu a senha?</a>
+      </div>
+
+      <button id="auth-primary-btn" class="btn-primary">Entrar</button>
+
+      <div class="auth-footer">
+        <span id="auth-toggle-text">Não tem uma conta?</span>
+        <button id="auth-toggle-btn" class="btn-link">Cadastrar-se</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="app-screen" class="app-container hidden">
+    <aside class="sidebar" id="sidebar">
+      <header class="sidebar-header">
+        <div class="user-profile" id="profile-trigger" title="Ver Meu Perfil">
+          <img id="my-avatar" src="" alt="Meu Perfil" class="avatar-small">
+          <span id="my-username">Utilizador</span>
+        </div>
+        <div class="header-actions">
+          <button id="btn-create-group" title="Criar Grupo"><i class="fa-solid fa-users"></i></button>
+          <button id="btn-add-contact" title="Adicionar Amigo"><i class="fa-solid fa-user-plus"></i></button>
+          <button id="btn-theme-toggle" title="Alterar Tema"><i class="fa-solid fa-palette"></i></button>
+          <button id="btn-logout" title="Sair"><i class="fa-solid fa-right-from-bracket"></i></button>
+        </div>
+      </header>
+
+      <div id="theme-dropdown" class="dropdown-menu hidden">
+        <button class="theme-opt" data-theme="theme-fire"><i class="fa-solid fa-fire" style="color: #ff3b5c;"></i> Fire (Vermelho)</button>
+        <button class="theme-opt" data-theme="theme-dark"><i class="fa-solid fa-moon"></i> Escuro</button>
+        <button class="theme-opt" data-theme="theme-light"><i class="fa-solid fa-sun"></i> Claro</button>
+        <button class="theme-opt" data-theme="theme-neon"><i class="fa-solid fa-bolt"></i> Neon</button>
+      </div>
+
+      <div class="search-bar">
+        <div class="search-input-wrapper">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="search-contacts" placeholder="Pesquisar conversa ou amigo...">
+        </div>
+      </div>
+
+      <div id="contacts-list" class="contacts-list"></div>
+    </aside>
+
+    <main class="chat-area" id="chat-area">
+      <div id="no-chat-selected" class="no-chat">
+        <div class="logo-placeholder"><i class="fa-solid fa-fire"></i></div>
+        <h2>Zap Fire Web</h2>
+        <p>Selecione um contacto ou grupo para iniciar a comunicação em tempo real.</p>
+      </div>
+
+      <div id="active-chat" class="active-chat-container hidden">
+        <header class="chat-header">
+          <button id="btn-back-contacts" class="mobile-only-btn"><i class="fa-solid fa-arrow-left"></i></button>
+          <div id="target-profile-trigger" class="chat-target-info">
+            <img id="chat-target-avatar" src="" alt="" class="avatar-small">
+            <div>
+              <h4 id="chat-target-name">Contacto</h4>
+              <small id="chat-target-status">Online</small>
+            </div>
+          </div>
+          <div class="chat-header-actions">
+            <button id="btn-voice-call" class="icon-btn" title="Chamada de voz"><i class="fa-solid fa-phone"></i></button>
+            <button id="btn-video-call" class="icon-btn" title="Chamada de vídeo"><i class="fa-solid fa-video"></i></button>
+            <div class="dropdown-wrapper">
+              <button id="chat-menu-btn" class="icon-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+              <div id="chat-options-menu" class="dropdown-menu right-aligned hidden">
+                <button id="menu-limpar-conversa"><i class="fa-solid fa-broom"></i> Limpar Conversa</button>
+                <button id="menu-apagar-conversa"><i class="fa-solid fa-trash"></i> Apagar Conversa</button>
+                <button id="menu-excluir-contato" class="text-danger"><i class="fa-solid fa-user-xmark"></i> Apagar Contacto</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div id="chat-box" class="messages-container"></div>
+
+        <footer class="chat-footer">
+          <div class="emoji-wrapper">
+            <button id="emoji-btn" class="icon-btn"><i class="fa-solid fa-face-smile"></i></button>
+            <div id="emoji-picker" class="emoji-picker hidden">
+              <span>😀</span><span>😂</span><span>😍</span><span>👍</span><span>🔥</span><span>❤️</span><span>🎉</span><span>😎</span><span>🙏</span><span>✨</span>
+            </div>
+          </div>
+
+          <input type="text" id="message-input" placeholder="Escreva uma mensagem...">
+          <span id="recording-timer" class="recording-timer hidden">00:00</span>
+
+          <button id="audio-btn" class="icon-btn" title="Gravar Áudio"><i class="fa-solid fa-microphone"></i></button>
+          <button id="send-btn" class="icon-btn btn-send hidden" title="Enviar"><i class="fa-solid fa-paper-plane"></i></button>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <div id="forgot-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Recuperar Senha</h3>
+        <button id="close-forgot-modal" class="close-btn">&times;</button>
+      </div>
+      <p>Introduza o seu e-mail para receber as instruções de recuperação:</p>
+      <div class="input-group" style="margin-top: 15px;">
+        <i class="fa-solid fa-envelope"></i>
+        <input type="email" id="forgot-email" placeholder="Seu e-mail cadastrado">
+      </div>
+      <div class="modal-footer">
+        <button id="btn-forgot-cancel" class="btn-secondary">Cancelar</button>
+        <button id="btn-forgot-submit" class="btn-primary">Enviar Email</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="add-contact-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Adicionar Novo Amigo</h3>
+        <button id="close-add-modal" class="close-btn">&times;</button>
+      </div>
+      <div class="input-group" style="margin-top: 15px;">
+        <i class="fa-solid fa-envelope"></i>
+        <input type="email" id="new-contact-email" placeholder="E-mail do amigo">
+      </div>
+      <div class="modal-footer">
+        <button id="btn-save-contact" class="btn-primary">Adicionar Contacto</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="create-group-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Criar Novo Grupo</h3>
+        <button id="close-group-modal" class="close-btn">&times;</button>
+      </div>
+      <div class="input-group" style="margin-top: 15px;">
+        <i class="fa-solid fa-users"></i>
+        <input type="text" id="group-name-input" placeholder="Nome do Grupo">
+      </div>
+      <h4 style="margin: 15px 0 10px; color: var(--accent-color);">Selecionar Membros:</h4>
+      <div id="group-members-select-list" class="members-select-list"></div>
+      <div class="modal-footer" style="margin-top: 15px;">
+        <button id="btn-save-group" class="btn-primary">Criar Grupo</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="profile-modal" class="modal hidden">
+    <div class="modal-content profile-modal-card">
+      <div class="modal-header">
+        <h3 id="profile-modal-title">Perfil do Utilizador</h3>
+        <button id="close-profile-modal" class="close-btn">&times;</button>
+      </div>
+      <div class="profile-body">
+        <div class="avatar-edit-wrapper">
+          <img id="modal-user-avatar" src="" alt="Avatar" class="avatar-large">
+          <button id="btn-change-avatar" class="btn-avatar-edit" title="Alterar Foto">
+            <i class="fa-solid fa-camera"></i>
+          </button>
+          <input type="file" id="input-avatar-file" accept="image/*" class="hidden" style="display: none;">
+        </div>
+
+        <div class="profile-info-group">
+          <label><i class="fa-solid fa-user"></i> Nome</label>
+          <div class="editable-field">
+            <span id="modal-user-name">Nome do Utilizador</span>
+            <button id="btn-edit-name" class="btn-icon-subtle hidden"><i class="fa-solid fa-pen"></i></button>
+          </div>
+        </div>
+
+        <div class="profile-info-group">
+          <label><i class="fa-solid fa-phone"></i> Nº Único de Ligação</label>
+          <div class="editable-field">
+            <span id="modal-user-call-id">N/A</span>
+          </div>
+        </div>
+
+        <div class="profile-info-group">
+          <label><i class="fa-solid fa-envelope"></i> E-mail</label>
+          <div class="editable-field">
+            <span id="modal-user-email">rdezanircha@email.com</span>
+            <button id="btn-edit-email" class="btn-icon-subtle"><i class="fa-solid fa-pen"></i></button>
+          </div>
+        </div>
+
+        <div class="profile-info-group">
+          <label><i class="fa-solid fa-circle-info"></i> Recado / Bio</label>
+          <div class="editable-field">
+            <p id="modal-user-bio" class="bio-text">Disponível no Zap Fire</p>
+            <button id="btn-edit-bio" class="btn-icon-subtle hidden"><i class="fa-solid fa-pen"></i></button>
+          </div>
+        </div>
+
+        <div id="contact-action-buttons" class="contact-actions hidden">
+          <button id="btn-block-contact" class="btn-danger-outline"><i class="fa-solid fa-ban"></i> Bloquear Contacto</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="call-modal" class="modal hidden call-modal-overlay">
+    <div class="call-container">
+      <div class="call-header">
+        <h3 id="call-contact-name">Contacto</h3>
+        <span id="call-status">Conectando...</span>
+      </div>
+      <div id="call-video-grid" class="call-video-grid">
+        <video id="local-video" autoplay playsinline muted class="video-participant"></video>
+        <video id="remote-video" autoplay playsinline class="video-participant"></video>
+      </div>
+      <div class="call-controls">
+        <button id="call-toggle-mic" class="call-btn" title="Microfone"><i class="fa-solid fa-microphone"></i></button>
+        <button id="call-toggle-cam" class="call-btn" title="Câmara"><i class="fa-solid fa-video"></i></button>
+        <button id="call-end-btn" class="call-btn btn-danger-call" title="Encerrar Chamada"><i class="fa-solid fa-phone-slash"></i></button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
